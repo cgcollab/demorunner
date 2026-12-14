@@ -1183,7 +1183,8 @@ while [ $ARRAY_INDEX -lt ${#COMMAND_LINES[@]} ]; do
     # If line starts with #_ECHO_E_# tag, remove characters before the #, expand vars after the #
     raw=${command:10}
     expanded_cmd=$(eval "printf '%s\n' \"$raw\"")
-    command="#$expanded_cmd"
+    # Keep every expanded line a comment, including when recalled from history.
+    command="#${expanded_cmd//$'\n'/$'\n  # '}"
     # Process this line - do not "continue"
   elif [[ "${command}" =~ ^#.* ]]; then
     ((LINE_NUMBER++))
