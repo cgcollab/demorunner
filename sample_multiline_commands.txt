@@ -17,6 +17,8 @@ fi
 
 #_ECHO_ON
 
+#_ECHO_E_# This comment spans two lines. $(printf '\n    The demo is running in %s.' "$PWD")
+
 echo "This is a multiline 
 command using unclosed quotes"
 
